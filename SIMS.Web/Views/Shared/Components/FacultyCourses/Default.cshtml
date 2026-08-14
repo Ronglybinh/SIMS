@@ -1,0 +1,42 @@
+@model IEnumerable<SIMS.Web.ViewComponents.FacultyCoursesViewComponent.CourseWithStudents>
+
+@if (User.IsInRole("Faculty") || User.IsInRole("Administrator"))
+{
+	if (Model != null && Model.Any())
+	{
+			<div class="mt-2 ms-3">
+			<ul class="list-unstyled mt-1 mb-0">
+				@foreach (var item in Model)
+				{
+					<li class="mb-1">
+						<a class="sidebar-sublink d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#course-@item.Course.Id" role="button" aria-expanded="false" aria-controls="course-@item.Course.Id">
+							<span><i class="bi bi-chevron-right small me-1"></i> @item.Course.Code - @item.Course.Title</span>
+							<small class="text-muted">@item.Students.Count()</small>
+						</a>
+
+					<div class="collapse" id="course-@item.Course.Id">
+						<div class="card card-body py-2 mt-2" style="background:transparent;border:none;">
+							@if (!item.Students.Any())
+							{
+								<div class="small text-muted">No students enrolled.</div>
+							}
+							else
+							{
+								<ul class="list-unstyled mb-0">
+									@foreach (var s in item.Students)
+									{
+										<li class="py-2">
+											<div class="small text-muted">@s.StudentCode</div>
+											<div class="fw-bold">@s.StudentName</div>
+										</li>
+									}
+								</ul>
+							}
+						</div>
+					</div>
+					</li>
+				}
+			</ul>
+		</div>
+	}
+}

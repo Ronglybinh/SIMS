@@ -1,0 +1,51 @@
+@model IEnumerable<SIMS.Domain.Entities.Course>
+
+@{
+    ViewData["Title"] = "Assigned Courses";
+}
+
+<div class="container-fluid px-4">
+    @await Html.PartialAsync("_Toolbar", new { Title = $"<i class=\"bi bi-book\"></i> {ViewData["Title"]}", Subtitle = "Manage your assigned courses" })
+
+    <div class="card mb-4 shadow-sm border-0">
+        <div class="card-header bg-white border-bottom-0 pt-4 pb-0">
+            <h5 class="mb-0"><i class="bi bi-table me-1"></i> List of Assigned Courses</h5>
+        </div>
+        <div class="card-body">
+            @if (!Model.Any())
+            {
+                <div class="alert alert-info">Currently, you have not been assigned any courses.</div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Course Code</th>
+                                <th>Course Name</th>
+                                <th>Credits</th>
+                                <th class="text-end">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var course in Model)
+                            {
+                                <tr>
+                                    <td><span class="badge bg-secondary">@course.Code</span></td>
+                                    <td class="fw-bold text-dark">@course.Title</td>
+                                    <td>@course.Credits</td>
+                                    <td class="text-end">
+                                        <a asp-action="CourseGrades" asp-route-id="@course.Id" class="btn btn-sm btn-primary">
+                                            <i class="bi bi-pencil-square"></i> Enter Grades
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>

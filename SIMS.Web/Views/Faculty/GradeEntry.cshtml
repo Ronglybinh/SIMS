@@ -1,0 +1,63 @@
+@model IEnumerable<SIMS.Domain.Entities.Course>
+
+@{
+	ViewData["Title"] = "Grade Entry";
+	ViewData["Description"] = "Select a class on the left to view and enter student grades";
+}
+
+<div class="container-fluid px-4">
+	@await Html.PartialAsync("_Toolbar", new { Title = $"<i class=\"bi bi-book\"></i> {ViewData["Title"]}", Subtitle = "Manage grades by class" })
+
+	<div class="card mb-4 shadow-sm border-0">
+		<div class="card-body">
+			<div class="row">
+				<div class="col-md-4 border-end">
+					<h5 class="mb-3"><i class="bi bi-list-ul"></i> Your Classes</h5>
+					@if (!Model.Any())
+					{
+						<div class="alert alert-info">You have no assigned classes.</div>
+					}
+					else
+					{
+						<div class="list-group">
+							@foreach (var c in Model)
+							{
+								<a href="#" class="list-group-item list-group-item-action faculty-course-item" data-course-id="@c.Id">
+									<div class="d-flex w-100 justify-content-between">
+										<h6 class="mb-1">@c.Title</h6>
+										<small class="text-muted">@c.Credits CP</small>
+									</div>
+									<p class="mb-1 text-muted"><span class="badge bg-secondary">@c.Code</span></p>
+								</a>
+							}
+						</div>
+					}
+				</div>
+
+				<div class="col-md-8" id="course-students-area">
+					<div class="text-center text-muted py-5">
+						<i class="bi bi-journal-check fs-1"></i>
+						<p class="mt-3">Select a class from the left to view enrolled students and enter grades.</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+	(function(){
+		const items = document.querySelectorAll('.faculty-course-item');
+		items.forEach(i => i.addEventListener('click', function(e){
+			e.preventDefault();
+			const id = this.getAttribute('data-course-id');
+			if (!id) return;
+			const target = document.getElementById('course-students-area');
+			target.innerHTML = '<div class="text-center py-5"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div></div>';
+			fetch(`/Faculty/CourseGradesPartial?id=${id}`)
+				.then(r => { if (!r.ok) throw new Error('Network response was not ok'); return r.text(); })
+				.then(html => { target.innerHTML = html; })
+				.catch(err => { target.innerHTML = `<div class="alert alert-danger">Failed to load students: ${err.message}</div>`; });
+		}));
+	})();
+</script>

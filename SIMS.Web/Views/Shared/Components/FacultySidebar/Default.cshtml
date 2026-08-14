@@ -1,0 +1,25 @@
+@model SIMS.Web.ViewComponents.FacultySidebarViewComponent.SidebarModel
+
+<div class="px-3">
+
+	<ul class="list-unstyled mt-1 mb-2">
+		@foreach(var c in Model.Courses)
+		{
+			<li class="mb-1">
+				<a class="sidebar-sublink" href="/Faculty/CourseGrades/@c.Id">
+					<i class="bi bi-chevron-right small me-1"></i> @c.Code - @c.Title
+				</a>
+			</li>
+		}
+	</ul>
+
+
+	<ul class="list-unstyled mt-1 mb-0">
+		@foreach(var s in Model.Students)
+		{
+			<li class="py-1">
+				<a class="sidebar-sublink" href="/Faculty/Students#student-@s.Id">@s.FirstName @s.LastName</a>
+			</li>
+		}
+	</ul>
+</div>

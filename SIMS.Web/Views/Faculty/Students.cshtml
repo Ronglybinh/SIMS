@@ -1,0 +1,43 @@
+@model IEnumerable<SIMS.Application.DTOs.StudentDto>
+
+@{
+	ViewData["Title"] = "Students Assigned";
+}
+
+<div class="container-fluid px-4">
+	<h1 class="mt-4 text-primary"><i class="bi bi-people"></i> Student list for faculty: @ViewBag.FacultyEmail</h1>
+	<div class="card mb-4 shadow-sm border-0">
+		<div class="card-body">
+			@if (!Model.Any())
+			{
+				<div class="alert alert-info">No students found for this faculty.</div>
+			}
+			else
+			{
+				<div class="table-responsive">
+					<table class="table table-hover align-middle">
+						<thead class="table-light">
+							<tr>
+								<th>Student ID</th>
+								<th>Full Name</th>
+								<th>Email</th>
+								<th>Department</th>
+							</tr>
+						</thead>
+						<tbody>
+						@foreach (var s in Model)
+							{
+								<tr id="student-@s.Id">
+									<td><span class="badge bg-secondary">@s.StudentId</span></td>
+									<td class="fw-bold">@s.FirstName @s.LastName</td>
+									<td>@s.Email</td>
+									<td>@s.DepartmentName</td>
+								</tr>
+							}
+						</tbody>
+					</table>
+				</div>
+			}
+		</div>
+	</div>
+</div>

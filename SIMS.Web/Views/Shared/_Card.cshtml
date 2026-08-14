@@ -1,0 +1,32 @@
+@* Reusable card partial
+   usage: @await Html.PartialAsync("_Card", new { Title = "Title", Body = HtmlString, Footer = HtmlString, Class = "" }) *@
+@model dynamic
+@{
+	// Safely read dynamic model properties to avoid RuntimeBinderException when properties are missing
+	string cls = string.Empty;
+	string titleHtml = string.Empty;
+	string bodyHtml = string.Empty;
+	string footerHtml = string.Empty;
+	try { cls = (Model?.Class ?? string.Empty).ToString(); } catch { cls = string.Empty; }
+	try { titleHtml = (Model?.Title ?? string.Empty).ToString(); } catch { titleHtml = string.Empty; }
+	try { bodyHtml = (Model?.Body ?? string.Empty).ToString(); } catch { bodyHtml = string.Empty; }
+	try { footerHtml = (Model?.Footer ?? string.Empty).ToString(); } catch { footerHtml = string.Empty; }
+}
+
+<div class="card glass-card @(cls)">
+	@if (!string.IsNullOrEmpty(titleHtml))
+	{
+		<div class="card-header bg-transparent border-0 pt-3 pb-0">
+			<h6 class="mb-0">@Html.Raw(titleHtml)</h6>
+		</div>
+	}
+	<div class="card-body">
+		@Html.Raw(bodyHtml)
+	</div>
+	@if (!string.IsNullOrEmpty(footerHtml))
+	{
+		<div class="card-footer bg-transparent border-0">
+			@Html.Raw(footerHtml)
+		</div>
+	}
+</div>

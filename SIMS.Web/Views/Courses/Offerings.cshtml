@@ -1,0 +1,47 @@
+@model IEnumerable<SIMS.Application.DTOs.CourseDto>
+
+@{
+	ViewData["Title"] = "Course Offerings";
+}
+
+<div class="container-fluid px-4">
+	<div class="d-flex justify-content-between align-items-center mt-4 mb-4">
+		<h1 class="text-primary"><i class="bi bi-journal-bookmark"></i> @ViewData["Title"]</h1>
+		<a asp-action="Index" class="btn btn-outline-secondary">Back to Courses</a>
+	</div>
+
+	<div class="card mb-4 shadow-sm border-0">
+		<div class="card-header bg-white pt-4 pb-0">
+			<h5 class="mb-0">Courses</h5>
+		</div>
+		<div class="card-body">
+			<div class="table-responsive">
+				<table class="table table-hover align-middle">
+					<thead class="table-light">
+						<tr>
+							<th>Course Code</th>
+							<th>Course Name</th>
+							<th>Credits</th>
+							<th>Department</th>
+							<th class="text-end">Actions</th>
+						</tr>
+					</thead>
+					<tbody>
+						@foreach (var item in Model)
+						{
+							<tr>
+								<td><span class="badge bg-secondary">@item.Code</span></td>
+								<td class="fw-bold">@item.Title</td>
+								<td>@item.Credits</td>
+								<td>@item.DepartmentName</td>
+								<td class="text-end">
+									<a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary me-1">Edit</a>
+								</td>
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</div>
